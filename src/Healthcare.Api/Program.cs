@@ -53,4 +53,10 @@ app.MapPost("/api/appointments", (BookingInput input) => { lock(ClinicData.Gate)
  var id=Interlocked.Increment(ref ClinicData.AppointmentId); var a=new Appointment(id,input.PatientId,input.DoctorId,input.StartsAt,"Booked"); ClinicData.Appointments[id]=a; return Results.Created($"/api/appointments/{id}",a);
 }});
 
+app.MapPost("/api/appointments/{id:int}/cancel", (int id) => { lock(ClinicData.Gate) {
+ if(!ClinicData.Appointments.TryGetValue(id,out var a)) return Results.NotFound();
+ if(a.Status!="Booked") return Results.Conflict("Only booked appointments can be cancelled.");
+ var changed=a with {Status="Cancelled"}; ClinicData.Appointments[id]=changed; return Results.Ok(changed);
+}});
+
 app.Run();
