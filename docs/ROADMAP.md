@@ -20,5 +20,6 @@ Scope: in-memory synthetic data, a small API, and a browser dashboard. No produc
 | [14](https://github.com/BeanColby44/Healthcare-system/pull/14) | Cancel booked appointments |
 | [15](https://github.com/BeanColby44/Healthcare-system/pull/15) | Mark attended appointments complete |
 | [16](https://github.com/BeanColby44/Healthcare-system/pull/16) | View a patient appointment history |
+| [17](https://github.com/BeanColby44/Healthcare-system/pull/17) | Summarize clinic activity |
 
 Each increment is built and checked against a live local server before merging. Codex co-author recognition is verified separately from achievement eligibility; badge credit remains unconfirmed.
