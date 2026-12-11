@@ -6,7 +6,7 @@ reveals a better boundary. Include relevant tests with each feature.
 
 | # | Deliverable | Status |
 | --- | --- | --- |
-| 1 | Solution structure, API metadata, and liveness endpoint | Prepared locally |
+| 1 | Solution structure, API metadata, and liveness endpoint | [PR #1](https://github.com/BeanColby44/Healthcare-system/pull/1) |
 | 2 | Entity Framework Core database and migrations | Planned |
 | 3 | Automated build and test workflow | Planned |
 | 4 | Synthetic demo data and local setup | Planned |
@@ -37,8 +37,12 @@ workflow. Add database concurrency protection before booking is released for use
 ## Achievement tracking
 
 Existing qualifying count: not verified.
-Merged project pull requests: none yet.
+Project pull requests: see [the merged PR list](https://github.com/BeanColby44/Healthcare-system/pulls?q=is%3Apr+is%3Amerged).
 Codex co-author eligibility: not verified.
 
 Record actual PR links, merge dates, and visible attribution after merging.
 Do not equate prepared changes or an attribution trailer with badge progress.
+
+PR #1 validation: Release build passed with zero warnings and errors; live HTTP
+checks passed for metadata, liveness, and unknown routes. GitHub recognizes
+`BeanColby44` and `codex` as authors of the implementation commit.
