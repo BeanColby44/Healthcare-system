@@ -21,4 +21,9 @@ app.MapGet("/api/patients", () => ClinicData.Patients.Values.OrderBy(p => p.Id))
 
 app.MapGet("/api/patients/{id:int}", (int id) => ClinicData.Patients.TryGetValue(id, out var p) ? Results.Ok(p) : Results.NotFound());
 
+app.MapPost("/api/patients", (PatientInput input) => {
+ if (string.IsNullOrWhiteSpace(input.Name) || input.Name.Trim().Length > 100) return Results.BadRequest("Name must contain 1-100 characters.");
+ var id = Interlocked.Increment(ref ClinicData.PatientId); var p = new Patient(id,input.Name.Trim()); ClinicData.Patients[id]=p; return Results.Created($"/api/patients/{id}",p);
+});
+
 app.Run();
