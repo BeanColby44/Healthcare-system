@@ -65,4 +65,6 @@ app.MapPost("/api/appointments/{id:int}/complete", (int id) => { lock(ClinicData
  var changed=a with {Status="Completed"}; ClinicData.Appointments[id]=changed; return Results.Ok(changed);
 }});
 
+app.MapGet("/api/patients/{id:int}/appointments", (int id) => ClinicData.Patients.ContainsKey(id) ? Results.Ok(ClinicData.Appointments.Values.Where(a=>a.PatientId==id).OrderBy(a=>a.StartsAt)) : Results.NotFound());
+
 app.Run();
