@@ -26,4 +26,9 @@ app.MapPost("/api/patients", (PatientInput input) => {
  var id = Interlocked.Increment(ref ClinicData.PatientId); var p = new Patient(id,input.Name.Trim()); ClinicData.Patients[id]=p; return Results.Created($"/api/patients/{id}",p);
 });
 
+app.MapPut("/api/patients/{id:int}", (int id, PatientInput input) => {
+ if (string.IsNullOrWhiteSpace(input.Name) || input.Name.Trim().Length > 100) return Results.BadRequest("Name must contain 1-100 characters.");
+ lock(ClinicData.Gate) { if(!ClinicData.Patients.ContainsKey(id)) return Results.NotFound(); var p=new Patient(id,input.Name.Trim()); ClinicData.Patients[id]=p; return Results.Ok(p); }
+});
+
 app.Run();
