@@ -36,4 +36,6 @@ app.MapDelete("/api/patients/{id:int}", (int id) => { lock(ClinicData.Gate) {
  return ClinicData.Patients.TryRemove(id,out _) ? Results.NoContent() : Results.NotFound();
 }});
 
+app.MapGet("/api/doctors", () => ClinicData.Doctors);
+
 app.Run();
