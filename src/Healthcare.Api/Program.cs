@@ -44,4 +44,6 @@ app.MapGet("/api/doctors/search", (string? specialty) => ClinicData.Doctors.Wher
 
 app.MapGet("/api/appointments", () => ClinicData.Appointments.Values.OrderBy(a=>a.StartsAt));
 
+app.MapGet("/api/appointments/{id:int}", (int id) => ClinicData.Appointments.TryGetValue(id,out var a) ? Results.Ok(a) : Results.NotFound());
+
 app.Run();
