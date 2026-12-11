@@ -42,4 +42,6 @@ app.MapGet("/api/doctors/{id:int}", (int id) => ClinicData.Doctors.FirstOrDefaul
 
 app.MapGet("/api/doctors/search", (string? specialty) => ClinicData.Doctors.Where(d=>string.IsNullOrWhiteSpace(specialty) || d.Specialty.Contains(specialty,StringComparison.OrdinalIgnoreCase)));
 
+app.MapGet("/api/appointments", () => ClinicData.Appointments.Values.OrderBy(a=>a.StartsAt));
+
 app.Run();
