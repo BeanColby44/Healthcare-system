@@ -46,4 +46,11 @@ app.MapGet("/api/appointments", () => ClinicData.Appointments.Values.OrderBy(a=>
 
 app.MapGet("/api/appointments/{id:int}", (int id) => ClinicData.Appointments.TryGetValue(id,out var a) ? Results.Ok(a) : Results.NotFound());
 
+app.MapPost("/api/appointments", (BookingInput input) => { lock(ClinicData.Gate) {
+ if(!ClinicData.Patients.ContainsKey(input.PatientId) || !ClinicData.Doctors.Any(d=>d.Id==input.DoctorId)) return Results.BadRequest("Unknown patient or doctor.");
+ if(input.StartsAt<=DateTimeOffset.UtcNow || input.StartsAt>DateTimeOffset.UtcNow.AddYears(1)) return Results.BadRequest("Choose a future time within one year.");
+ if(ClinicData.Appointments.Values.Any(a=>a.Status=="Booked" && (a.DoctorId==input.DoctorId || a.PatientId==input.PatientId) && Math.Abs((a.StartsAt-input.StartsAt).TotalMinutes)<30)) return Results.Conflict("Doctor or patient already booked in this thirty-minute slot.");
+ var id=Interlocked.Increment(ref ClinicData.AppointmentId); var a=new Appointment(id,input.PatientId,input.DoctorId,input.StartsAt,"Booked"); ClinicData.Appointments[id]=a; return Results.Created($"/api/appointments/{id}",a);
+}});
+
 app.Run();
