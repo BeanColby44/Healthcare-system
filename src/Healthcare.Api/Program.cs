@@ -38,4 +38,6 @@ app.MapDelete("/api/patients/{id:int}", (int id) => { lock(ClinicData.Gate) {
 
 app.MapGet("/api/doctors", () => ClinicData.Doctors);
 
+app.MapGet("/api/doctors/{id:int}", (int id) => ClinicData.Doctors.FirstOrDefault(d=>d.Id==id) is {} d ? Results.Ok(d) : Results.NotFound());
+
 app.Run();
