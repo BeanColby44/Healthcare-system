@@ -22,5 +22,6 @@ Scope: in-memory synthetic data, a small API, and a browser dashboard. No produc
 | [16](https://github.com/BeanColby44/Healthcare-system/pull/16) | View a patient appointment history |
 | [17](https://github.com/BeanColby44/Healthcare-system/pull/17) | Summarize clinic activity |
 | [18](https://github.com/BeanColby44/Healthcare-system/pull/18) | Expose demo clinic information |
+| [19](https://github.com/BeanColby44/Healthcare-system/pull/19) | Search patients by name |
 
 Each increment is built and checked against a live local server before merging. Codex co-author recognition is verified separately from achievement eligibility; badge credit remains unconfirmed.

@@ -71,4 +71,6 @@ app.MapGet("/api/summary", () => new { patients=ClinicData.Patients.Count, docto
 
 app.MapGet("/api/clinic", () => new { name="Demo Clinic", syntheticDataOnly=true, persistence="Memory only; resets on restart", appointmentMinutes=30 });
 
+app.MapGet("/api/patients/search", (string? name) => ClinicData.Patients.Values.Where(p=>string.IsNullOrWhiteSpace(name) || p.Name.Contains(name,StringComparison.OrdinalIgnoreCase)).OrderBy(p=>p.Id));
+
 app.Run();
