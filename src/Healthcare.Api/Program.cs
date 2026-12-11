@@ -17,4 +17,6 @@ app.MapGet("/", () => Results.Ok(new
 // Liveness only. Database readiness checks will be added with persistence.
 app.MapHealthChecks("/health");
 
+app.MapGet("/api/patients", () => ClinicData.Patients.Values.OrderBy(p => p.Id));
+
 app.Run();
