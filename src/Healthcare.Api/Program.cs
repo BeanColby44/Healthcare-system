@@ -31,4 +31,9 @@ app.MapPut("/api/patients/{id:int}", (int id, PatientInput input) => {
  lock(ClinicData.Gate) { if(!ClinicData.Patients.ContainsKey(id)) return Results.NotFound(); var p=new Patient(id,input.Name.Trim()); ClinicData.Patients[id]=p; return Results.Ok(p); }
 });
 
+app.MapDelete("/api/patients/{id:int}", (int id) => { lock(ClinicData.Gate) {
+ if(ClinicData.Appointments.Values.Any(a=>a.PatientId==id)) return Results.Conflict("Patient has appointment history.");
+ return ClinicData.Patients.TryRemove(id,out _) ? Results.NoContent() : Results.NotFound();
+}});
+
 app.Run();
