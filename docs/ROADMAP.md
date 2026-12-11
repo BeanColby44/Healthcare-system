@@ -13,5 +13,6 @@ Scope: in-memory synthetic data, a small API, and a browser dashboard. No produc
 | [7](https://github.com/BeanColby44/Healthcare-system/pull/7) | Remove patients without appointment history |
 | [8](https://github.com/BeanColby44/Healthcare-system/pull/8) | List the demo doctor directory |
 | [9](https://github.com/BeanColby44/Healthcare-system/pull/9) | Look up a doctor by identifier |
+| [10](https://github.com/BeanColby44/Healthcare-system/pull/10) | Search doctors by specialty |
 
 Each increment is built and checked against a live local server before merging. Codex co-author recognition is verified separately from achievement eligibility; badge credit remains unconfirmed.

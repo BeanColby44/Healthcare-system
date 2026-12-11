@@ -40,4 +40,6 @@ app.MapGet("/api/doctors", () => ClinicData.Doctors);
 
 app.MapGet("/api/doctors/{id:int}", (int id) => ClinicData.Doctors.FirstOrDefault(d=>d.Id==id) is {} d ? Results.Ok(d) : Results.NotFound());
 
+app.MapGet("/api/doctors/search", (string? specialty) => ClinicData.Doctors.Where(d=>string.IsNullOrWhiteSpace(specialty) || d.Specialty.Contains(specialty,StringComparison.OrdinalIgnoreCase)));
+
 app.Run();
