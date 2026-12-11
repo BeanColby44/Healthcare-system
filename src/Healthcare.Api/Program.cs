@@ -59,4 +59,10 @@ app.MapPost("/api/appointments/{id:int}/cancel", (int id) => { lock(ClinicData.G
  var changed=a with {Status="Cancelled"}; ClinicData.Appointments[id]=changed; return Results.Ok(changed);
 }});
 
+app.MapPost("/api/appointments/{id:int}/complete", (int id) => { lock(ClinicData.Gate) {
+ if(!ClinicData.Appointments.TryGetValue(id,out var a)) return Results.NotFound();
+ if(a.Status!="Booked" || a.StartsAt>DateTimeOffset.UtcNow) return Results.Conflict("Only started, booked appointments can be completed.");
+ var changed=a with {Status="Completed"}; ClinicData.Appointments[id]=changed; return Results.Ok(changed);
+}});
+
 app.Run();
