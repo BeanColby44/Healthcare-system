@@ -69,4 +69,6 @@ app.MapGet("/api/patients/{id:int}/appointments", (int id) => ClinicData.Patient
 
 app.MapGet("/api/summary", () => new { patients=ClinicData.Patients.Count, doctors=ClinicData.Doctors.Length, booked=ClinicData.Appointments.Values.Count(a=>a.Status=="Booked"), cancelled=ClinicData.Appointments.Values.Count(a=>a.Status=="Cancelled"), completed=ClinicData.Appointments.Values.Count(a=>a.Status=="Completed") });
 
+app.MapGet("/api/clinic", () => new { name="Demo Clinic", syntheticDataOnly=true, persistence="Memory only; resets on restart", appointmentMinutes=30 });
+
 app.Run();
