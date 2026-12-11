@@ -73,4 +73,6 @@ app.MapGet("/api/clinic", () => new { name="Demo Clinic", syntheticDataOnly=true
 
 app.MapGet("/api/patients/search", (string? name) => ClinicData.Patients.Values.Where(p=>string.IsNullOrWhiteSpace(name) || p.Name.Contains(name,StringComparison.OrdinalIgnoreCase)).OrderBy(p=>p.Id));
 
+app.UseStaticFiles();
+
 app.Run();
