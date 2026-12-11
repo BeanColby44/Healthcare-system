@@ -19,4 +19,6 @@ app.MapHealthChecks("/health");
 
 app.MapGet("/api/patients", () => ClinicData.Patients.Values.OrderBy(p => p.Id));
 
+app.MapGet("/api/patients/{id:int}", (int id) => ClinicData.Patients.TryGetValue(id, out var p) ? Results.Ok(p) : Results.NotFound());
+
 app.Run();
