@@ -27,5 +27,6 @@ Scope: in-memory synthetic data, a small API, and a browser dashboard. No produc
 | [21](https://github.com/BeanColby44/Healthcare-system/pull/21) | Register patients from the dashboard |
 | [22](https://github.com/BeanColby44/Healthcare-system/pull/22) | Book appointments from the dashboard |
 | [23](https://github.com/BeanColby44/Healthcare-system/pull/23) | Add a repeatable local API regression runner |
+| [24](https://github.com/BeanColby44/Healthcare-system/pull/24) | Document the simple demo and API workflow |
 
 Each increment is built and checked against a live local server before merging. Codex co-author recognition is verified separately from achievement eligibility; badge credit remains unconfirmed.
